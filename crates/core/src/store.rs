@@ -34,8 +34,8 @@ impl Store {
 
     fn path_for(&self, key: &str) -> Result<PathBuf> {
         let file_name = format!("{key}.md");
-        self.root.join(file_name);
-        Ok(self.root.join(file_name));
+        self.root.join(&file_name);
+        Ok(self.root.join(file_name))
     }
 
     pub async fn read(&self, key: &str) -> Result<String> {
