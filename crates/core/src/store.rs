@@ -45,7 +45,12 @@ impl Store {
     }
 
     pub async fn write(&self, key: &str, content: &str) -> Result<()> {
-        todo!()
+        let path = self.path_for(key)?;
+        if let Some(parent) = path.parent() {
+            tokio::fs::create_dir_all(parent).await?;
+        }
+        tokio::fs::write(&path, content).await?;
+        Ok(())
     }
 
     pub async fn list(&self) -> Result<Vec<String>> {
@@ -110,5 +115,14 @@ mod tests {
     async fn read_bad_key_is_error() {
         let store = Store::new("data/notes");
         assert!(store.read("../secret").await.is_err());
+    }
+
+    #[tokio::test]
+    async fn write_then_read_roundtrip() {
+        let dir = std::env::temp_dir().join("notissian-test");
+        let store = Store::new(dir);
+        store.write("homelab/proxmox", "hello").await.unwrap();
+        let text = store.read("homelab/proxmox").await.unwrap();
+        assert_eq!(text, "hello");
     }
 }
