@@ -53,6 +53,12 @@ impl Store {
         Ok(())
     }
 
+    pub async fn delete(&self, key: &str) -> Result<()> {
+        let path = self.path_for(key)?;
+        tokio::fs::remove_file(&path).await?;
+        Ok(())
+    }
+
     pub async fn list(&self) -> Result<Vec<String>> {
         todo!()
     }
