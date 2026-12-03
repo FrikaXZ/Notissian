@@ -131,4 +131,18 @@ mod tests {
         let text = store.read("homelab/proxmox").await.unwrap();
         assert_eq!(text, "hello");
     }
+
+    #[tokio::test]
+    async fn delete_removes_the_note() {
+        let dir = std::env::temp_dir().join("notissian-test-delete");
+        let store = Store::new(dir);
+        store.write("homelab/testing", "hello").await.unwrap();
+        store.delete("homelab/testing").await.unwrap;
+        assert!(store.read("homelab/testing").await.is_err());
+    }
+
+    #[tokio::test]
+    async fn delete_bad_key_is_error() {
+
+    }
 }
