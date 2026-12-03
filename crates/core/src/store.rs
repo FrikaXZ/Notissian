@@ -33,8 +33,8 @@ impl Store {
     }
 
     fn path_for(&self, key: &str) -> Result<PathBuf> {
+        validate_key(key)?;
         let file_name = format!("{key}.md");
-        self.root.join(&file_name);
         Ok(self.root.join(file_name))
     }
 
