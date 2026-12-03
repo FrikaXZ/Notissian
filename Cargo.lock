@@ -185,6 +185,7 @@ dependencies = [
  "anyhow",
  "clap",
  "dotenvy",
+ "notissian-core",
  "sqlx",
  "tokio",
 ]
@@ -206,17 +207,6 @@ name = "const-oid"
 version = "0.10.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "be95d4a884358a21a199689323c29e9256b4a1b315e22f183d155422041d3a9a"
-
-[[package]]
-name = "core"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "serde",
- "sha2",
- "sqlx",
- "tokio",
-]
 
 [[package]]
 name = "cpufeatures"
@@ -731,6 +721,17 @@ dependencies = [
  "libc",
  "wasi",
  "windows-sys",
+]
+
+[[package]]
+name = "notissian-core"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "serde",
+ "sha2",
+ "sqlx",
+ "tokio",
 ]
 
 [[package]]
