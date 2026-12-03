@@ -39,7 +39,9 @@ impl Store {
     }
 
     pub async fn read(&self, key: &str) -> Result<String> {
-        todo!()
+        let path = self.path_for(key)?;
+        let text = tokio::fs::read_to_string(&path).await?;
+        Ok(text)
     }
 
     pub async fn write(&self, key: &str, content: &str) -> Result<()> {
