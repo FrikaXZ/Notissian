@@ -143,6 +143,6 @@ mod tests {
 
     #[tokio::test]
     async fn delete_bad_key_is_error() {
-
+        todo!()
     }
 }
