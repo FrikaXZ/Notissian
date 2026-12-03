@@ -1,4 +1,4 @@
 /target/
-/test/
+/data/
 .env
 CLAUDE.md
