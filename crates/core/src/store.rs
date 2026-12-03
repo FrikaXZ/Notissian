@@ -99,4 +99,16 @@ mod tests {
         let store = Store::new("data/notes");
         assert!(store.path_for("../secret").is_err());
     }
+
+    #[tokio::test]
+    async fn read_missing_key_is_error() {
+        let store = Store::new("data/notes");
+        assert!(store.read("does-not-exist").await.is_err());
+    }
+
+    #[tokio::test]
+    async fn read_bad_key_is_error() {
+        let store = Store::new("data/notes");
+        assert!(store.read("../secret").await.is_err());
+    }
 }
